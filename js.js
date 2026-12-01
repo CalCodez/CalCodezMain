@@ -104,6 +104,8 @@ const contactCtaBtn = getById('contact-cta-btn').addEventListener(click, () => {
 	const contactContainer = getById('contact-container');
 	if (!contactContainer.classList.contains(flexActive)) {
 		toggleClass(contactContainer, flexActive);
+	} else {
+		toggleClass(contactContainer, flexActive);
 	}
 
 	//Contact Icon hover effects function
