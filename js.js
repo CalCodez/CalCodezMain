@@ -230,7 +230,7 @@ projectsToggleBtn.addEventListener(click, () => {
 			toggleClass(projectsHeader, flexActive);
 			toggleClass(projectCardContainer, flexActive);
 
-			projects.forEach((card) => {
+			(projects.forEach((card) => {
 				//Generate Card
 				const projectCard = createElement('div');
 				addClass(projectCard, 'project-card');
@@ -259,9 +259,8 @@ projectsToggleBtn.addEventListener(click, () => {
 				appendChild(projectCard, projectCardViewBtn);
 
 				appendChild(projectCardContainer, projectCard);
-			}, 500);
-
-			toggleClass(viewAllProjectsContainer, flexActive);
-		});
+			}),
+				toggleClass(viewAllProjectsContainer, flexActive));
+		}, 500);
 	}
 });
