@@ -19,7 +19,7 @@
 		<title>CALCODEZ</title>
 	</head>
 	<body>
-		<header id="hero-section" class="hero-section container">
+		<main id="hero-section" class="hero-section container">
 			<!-- !!Image/ Slogan  -->
 			<div class="profile-img-slogan-wrapper container">
 				<div class="profile-img-container container">
@@ -39,12 +39,14 @@
 					<span id="logo-symbol-span" class="container logo-symbol-span"></span>
 					<h2 class="logo-text">CalCodez</h2>
 				</div>
+
 				<nav class="nav-container container">
 					<a href="#">About</a>
-					<a href="#project-section">Projects</a>
+					<a id="projects-toggle-btn" href="#project-section">Projects</a>
 					<a id="contact-cta-btn" class="contact-cta-btn" href="#">Contact</a>
 				</nav>
 
+				<!-- !!Contact Container -->
 				<div id="contact-container" class="contact-container container">
 					<!-- <i id="contact-close-x" class="fa-solid fa-x"></i> -->
 					<h3 id="direct-contact-label" class="contact-label">Contact Me</h3>
@@ -60,31 +62,35 @@
 						<a class="contact-link" href="#"><i class="fa-brands fa-threads"></i></a>
 					</div>
 				</div>
+				<div id="coding-badge-container" class="coding-badge-container container"></div>
 			</div>
-		</header>
 
-		<!-- !!Coding Badge Container (Js Generated) -->
-		<section id="coding-badge-container" class="coding-badge-container container"></section>
+			<!-- !!Project Modal -->
+			<div id="projects-modal" class="projects-modal container">
+				<i id="exit-project-modal" class="fa-solid fa-x"></i>
 
-		<!-- !!Projects Section -->
+				<h3 id="projects-header" class="projects-header">Projects</h3>
 
-		<section id="project-section" class="project-section container">
-			<h2 class="project-header">Projects</h2>
+				<div id="projects-card-container" class="projects-card-container container">
+					<div class="project-card container">
+						<div class="img-container container">
+							<img src="./assets/images/CalvinC_One.jpg" alt="calvin colbert ai" />
+						</div>
 
-			<div id="project-cards-container" class="project-cards-container container">
-				<div class="project-card container">
-					<div class="card-img-container">
-						<img src="./assets/images/CalvinC_One.jpg" alt="placeholder" />
-					</div>
+						<h3 id="projects-header" class="project-title-header">Title</h3>
 
-					<h3 class="project-name">Project Name</h3>
-
-					<div class="card-btn-container container">
-						<a href="#">Info</a>
-						<a href="#">View</a>
+						<a class="view-project-btn" href="#">View</a>
 					</div>
 				</div>
+
+				<div id="view-all-projects-container" class="view-all-projects-container container">
+					<a class="container" href="#"
+						>View All Projects <i class="fa-solid fa-arrow-right"></i
+					></a>
+				</div>
 			</div>
-		</section>
+		</main>
+
+		<!-- !!Coding Badge Container (Js Generated) -->
 	</body>
 </html>

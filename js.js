@@ -194,68 +194,74 @@ codingBadge.forEach((badge) => {
 	});
 
 	codingBadge.addEventListener('mouseleave', () => {
-		codingBadgeContainer.style.boxShadow = 'var(--black)';
-		codingBadgeContainer.style.background = 'var(--black)';
+		codingBadgeContainer.style.boxShadow = 'none';
+		codingBadgeContainer.style.background = 'none';
 	});
 });
 
 //**Project Card Section */
 //Project Object
 const projects = [
-	{ name: 'Astro Zone', img: './assets/projectImages/astroZone.png', info: '#', view: '#' },
-	{ name: 'Solar Gallery', img: './assets/projectImages/solar_gallery.png', info: '#', view: '#' },
+	{ name: 'Astro Zone', img: './assets/projectImages/astroZone.png', view: '#' },
+	{ name: 'Solar Gallery', img: './assets/projectImages/solar_gallery.png', view: '#' },
 	{
 		name: 'Medical Landing',
 		img: './assets/projectImages/medical_landing.png',
-		info: '#',
 		view: '#',
 	},
 ];
 
-projects.forEach((card) => {
-	const projectCardContainer = getById('project-cards-container');
+const projectsToggleBtn = getById('projects-toggle-btn');
 
-	//Create Project Card
-	const projectCard = createElement('div');
-	addClass(projectCard, 'project-card');
-	addClass(projectCard, 'container');
-	appendChild(projectCardContainer, projectCard);
+projectsToggleBtn.addEventListener(click, () => {
+	const projectsModal = getById('projects-modal');
+	const projectsHeader = getById('projects-header');
+	const projectCardContainer = getById('projects-card-container');
+	const viewAllProjectsContainer = getById('view-all-projects-container');
+	const activeModal = 'active-modal';
 
-	//Create project Card Image Container
-	const cardImgContainer = createElement('div');
-	addClass(cardImgContainer, 'card-img-container');
-	appendChild(projectCard, cardImgContainer);
+	const exitProjectModal = getById('exit-project-modal');
 
-	//Create Project Card Image
-	const projectImg = createElement('img');
-	projectImg.src = card.img;
-	appendChild(cardImgContainer, projectImg);
+	if (!projectsModal.classList.contains(activeModal)) {
+		toggleClass(exitProjectModal, flexActive);
+		toggleClass(projectsModal, activeModal);
 
-	//Create Project Name
-	const projectName = createElement('h3');
-	addClass(projectName, 'project-name');
-	textContent(projectName, card.name);
-	appendChild(projectCard, projectName);
+		setTimeout(() => {
+			toggleClass(projectsHeader, flexActive);
+			toggleClass(projectCardContainer, flexActive);
 
-	//Crate Project Button Container
-	const projectBtnContainer = createElement('div');
-	addClass(projectBtnContainer, 'card-btn-container');
-	addClass(projectBtnContainer, 'container');
-	appendChild(projectCard, projectBtnContainer);
+			projects.forEach((card) => {
+				//Generate Card
+				const projectCard = createElement('div');
+				addClass(projectCard, 'project-card');
+				addClass(projectCard, 'container');
+				appendChild(projectCardContainer, projectCard);
 
-	//Create Project Card Buttons
-	const projectButtons = Array.of();
+				//Generate Card Img Container
+				const imgContainer = createElement('div');
+				addClass(imgContainer, 'img-container');
+				addClass(imgContainer, 'container');
+				appendChild(projectCard, imgContainer);
 
-	for (let i = 0; i < 2; i++) {
-		projectButtons.push(createElement('a'));
-	}
-	textContent(projectButtons[0], 'Info');
-	textContent(projectButtons[1], 'View');
+				//Generate Img
+				const projectImg = createElement('img');
+				projectImg.src = card.img;
+				appendChild(imgContainer, projectImg);
 
-	projectButtons[0].src = card.info;
-	projectButtons[1].src = card.view;
+				const projectTitle = createElement('h3');
+				textContent(projectTitle, card.title);
+				appendChild(projectCard, projectTitle);
 
-	for (let btns of projectButtons) {
-		appendChild(projectBtnContainer, btns);
+				//Generate View Project Card View Button
+				const projectCardViewBtn = createElement('a');
+				projectCardViewBtn.href = card.view;
+				addClass(projectCardViewBtn, 'view-project-btn');
+				appendChild(projectCard, projectCardViewBtn);
+
+				appendChild(projectCardContainer, projectCard);
+			}, 500);
+
+			toggleClass(viewAllProjectsContainer, flexActive);
+		});
 	}
 });
