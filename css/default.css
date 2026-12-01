@@ -21,6 +21,7 @@
 
 	/* Project Color RGBA */
 	--accent2: rgba(193, 27, 23, 0.8);
+	--accent3: rgba(193, 27, 23, 0.4);
 
 	/* Contact Colors  */
 
@@ -101,7 +102,7 @@
 	--githubGbg: linear-gradient(to left, var(--github), var(--black), var(--black), var(--black));
 
 	/* Logo Font */
-	--header-font: 'Camelin', sans-serif;
+	--header-font: 'Marhey', sans-serif;
 	--pairing-font: 'Poppins', sans-serif;
 }
 * {

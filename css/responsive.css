@@ -7,15 +7,23 @@
 }
 
 @media (max-width: 467px) {
-	#logo-text {
+	.logo-nav-wrapper {
+		width: 100%;
+	}
+
+	.logo-text {
 		font-size: 4rem;
+	}
+
+	.logo-container > .logo-symbol-span {
+		font-size: 12rem;
 	}
 }
 
 @media (max-width: 320px) {
 	.profile-img-slogan-wrapper,
 	.logo-nav-wrapper {
-		width: 320px;
+		width: 100%;
 	}
 
 	#logo-text {

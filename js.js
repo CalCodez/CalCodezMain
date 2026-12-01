@@ -17,9 +17,9 @@ const keyup = 'keyup';
 const flexActive = 'flex-active';
 const flexInactive = 'flex-inactive';
 
-//Insert Logo Styles
-const logoSymbols = selectAll('.logo-symbols');
-textContent(logoSymbols[0], `<`);
+//Logo Symbol Span
+const logoSymbol = getById('logo-symbol-span');
+textContent(logoSymbol, `</>`);
 
 //Contact Function
 const directContactLabel = getById('direct-contact-label');
@@ -119,9 +119,6 @@ const contactCtaBtn = getById('contact-cta-btn').addEventListener(click, () => {
 	});
 
 	mouseLeaveCloseContactContainer(contactContainer, contactContainer);
-
-	const heroSection = getById('hero-section');
-	mouseLeaveCloseContactContainer(heroSection, contactContainer);
 
 	window.addEventListener(keyup, (e) => {
 		if (e.key == 'Escape' && contactContainer.classList.contains(flexActive)) {
