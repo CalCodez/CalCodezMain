@@ -18,6 +18,10 @@
 	.logo-container > .logo-symbol-span {
 		font-size: 12rem;
 	}
+
+	.projects-modal.active-modal {
+		width: 100%;
+	}
 }
 
 @media (max-width: 320px) {

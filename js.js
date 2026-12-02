@@ -199,7 +199,7 @@ codingBadge.forEach((badge) => {
 	});
 });
 
-//**Project Card Section */
+//**Projects Card Modal */
 //Project Object
 const projects = [
 	{ name: 'Astro Zone', img: './assets/projectImages/astroZone.png', view: '#' },
@@ -210,57 +210,95 @@ const projects = [
 		view: '#',
 	},
 ];
-
+const projectsModal = getById('projects-modal');
+const projectsHeader = getById('projects-header');
+const projectCardContainer = getById('projects-card-container');
+const viewAllProjectsContainer = getById('view-all-projects-container');
+const activeModal = 'active-modal';
+const exitProjectModal = getById('exit-project-modal');
 const projectsToggleBtn = getById('projects-toggle-btn');
 
+projects.forEach((card) => {
+	//Generate Card
+	const projectCard = createElement('div');
+	addClass(projectCard, 'project-card');
+	addClass(projectCard, 'container');
+	appendChild(projectCardContainer, projectCard);
+
+	console.log(projectCardContainer.children); //Generate Card Img Container
+	const imgContainer = createElement('div');
+	addClass(imgContainer, 'img-container');
+	addClass(imgContainer, 'container');
+	appendChild(projectCard, imgContainer);
+
+	//Generate Img
+	const projectImg = createElement('img');
+	projectImg.src = card.img;
+	appendChild(imgContainer, projectImg);
+
+	const projectTitle = createElement('h3');
+	textContent(projectTitle, card.title);
+	appendChild(projectCard, projectTitle);
+
+	//Generate View Project Card View Button
+	const projectCardViewBtn = createElement('a');
+	projectCardViewBtn.href = card.view;
+	addClass(projectCardViewBtn, 'view-project-btn');
+	textContent(projectCardViewBtn, 'View');
+	appendChild(projectCard, projectCardViewBtn);
+
+	appendChild(projectCardContainer, projectCard);
+});
+
 projectsToggleBtn.addEventListener(click, () => {
-	const projectsModal = getById('projects-modal');
-	const projectsHeader = getById('projects-header');
-	const projectCardContainer = getById('projects-card-container');
-	const viewAllProjectsContainer = getById('view-all-projects-container');
-	const activeModal = 'active-modal';
-
-	const exitProjectModal = getById('exit-project-modal');
-
 	if (!projectsModal.classList.contains(activeModal)) {
-		toggleClass(exitProjectModal, flexActive);
 		toggleClass(projectsModal, activeModal);
 
 		setTimeout(() => {
+			exitProjectModal.style.display = 'block';
 			toggleClass(projectsHeader, flexActive);
 			toggleClass(projectCardContainer, flexActive);
-
-			(projects.forEach((card) => {
-				//Generate Card
-				const projectCard = createElement('div');
-				addClass(projectCard, 'project-card');
-				addClass(projectCard, 'container');
-				appendChild(projectCardContainer, projectCard);
-
-				//Generate Card Img Container
-				const imgContainer = createElement('div');
-				addClass(imgContainer, 'img-container');
-				addClass(imgContainer, 'container');
-				appendChild(projectCard, imgContainer);
-
-				//Generate Img
-				const projectImg = createElement('img');
-				projectImg.src = card.img;
-				appendChild(imgContainer, projectImg);
-
-				const projectTitle = createElement('h3');
-				textContent(projectTitle, card.title);
-				appendChild(projectCard, projectTitle);
-
-				//Generate View Project Card View Button
-				const projectCardViewBtn = createElement('a');
-				projectCardViewBtn.href = card.view;
-				addClass(projectCardViewBtn, 'view-project-btn');
-				appendChild(projectCard, projectCardViewBtn);
-
-				appendChild(projectCardContainer, projectCard);
-			}),
-				toggleClass(viewAllProjectsContainer, flexActive));
-		}, 500);
+			toggleClass(viewAllProjectsContainer, flexActive);
+		}, 150);
 	}
+
+	exitProjectModal.addEventListener(click, () => {
+		if (projectsModal.classList.contains(activeModal)) {
+			exitProjectModal.style.display = 'none';
+			toggleClass(projectsModal, activeModal);
+			toggleClass(projectsHeader, flexActive);
+			toggleClass(projectCardContainer, flexActive);
+			toggleClass(viewAllProjectsContainer, flexActive);
+		}
+	});
+
+	projectsModal.addEventListener(click, () => {
+		if (projectsModal.classList.contains(activeModal)) {
+			exitProjectModal.style.display = 'none';
+			toggleClass(projectsModal, activeModal);
+			toggleClass(projectsHeader, flexActive);
+			toggleClass(projectCardContainer, flexActive);
+			toggleClass(viewAllProjectsContainer, flexActive);
+		}
+	});
+
+	projectsModal.addEventListener('mouseleave', () => {
+		if (projectsModal.classList.contains(activeModal)) {
+			exitProjectModal.style.display = 'none';
+			toggleClass(projectsModal, activeModal);
+			toggleClass(projectsHeader, flexActive);
+			toggleClass(projectCardContainer, flexActive);
+			toggleClass(viewAllProjectsContainer, flexActive);
+		}
+	});
+
+	window.addEventListener(keyup, () => {
+		if (projectsModal.classList.contains(activeModal)) {
+			exitProjectModal.style.display = 'none';
+			toggleClass(projectsModal, activeModal);
+			toggleClass(projectsHeader, flexActive);
+			toggleClass(projectCardContainer, flexActive);
+			toggleClass(viewAllProjectsContainer, flexActive);
+		}
+	});
 });
