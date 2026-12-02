@@ -237,7 +237,8 @@ projects.forEach((card) => {
 	appendChild(imgContainer, projectImg);
 
 	const projectTitle = createElement('h3');
-	textContent(projectTitle, card.title);
+	textContent(projectTitle, card.name);
+	addClass(projectTitle, 'project-title-header');
 	appendChild(projectCard, projectTitle);
 
 	//Generate View Project Card View Button
