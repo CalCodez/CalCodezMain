@@ -1,7 +1,7 @@
 .hero-section {
 	width: 100%;
 	height: auto;
-	flex-wrap: wrap-reverse;
+	flex-wrap: wrap;
 	justify-content: space-around;
 	box-shadow: 2px 2px 5px 5px var(--black);
 	position: relative;
@@ -223,7 +223,6 @@
 	height: 20%;
 	width: 80%;
 	font-size: 8px;
-	color: var(--html);
 	text-align: center;
 	align-content: center;
 	font-weight: 600;

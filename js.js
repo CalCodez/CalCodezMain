@@ -283,16 +283,6 @@ projectsToggleBtn.addEventListener(click, () => {
 		}
 	});
 
-	projectsModal.addEventListener('mouseleave', () => {
-		if (projectsModal.classList.contains(activeModal)) {
-			exitProjectModal.style.display = 'none';
-			toggleClass(projectsModal, activeModal);
-			toggleClass(projectsHeader, flexActive);
-			toggleClass(projectCardContainer, flexActive);
-			toggleClass(viewAllProjectsContainer, flexActive);
-		}
-	});
-
 	window.addEventListener(keyup, () => {
 		if (projectsModal.classList.contains(activeModal)) {
 			exitProjectModal.style.display = 'none';

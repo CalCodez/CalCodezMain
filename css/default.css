@@ -127,7 +127,6 @@ body {
 	min-width: 320px;
 	padding: 8px;
 	height: auto;
-	margin-top: 50px;
 
 	background: linear-gradient(var(--bg-color-main), var(--black), var(--bg-color-main));
 }
