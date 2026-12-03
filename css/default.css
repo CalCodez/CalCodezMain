@@ -128,7 +128,9 @@ body {
 	padding: 8px;
 	height: auto;
 
-	background: linear-gradient(var(--bg-color-main), var(--black), var(--bg-color-main));
+	background:
+		radial-gradient(circle at 50% 50%, transparent 15%, #161616 35%, transparent 55%),
+		radial-gradient(ellipse at 50% 50%, #090909 0%, #050505 55%, #000000 100%);
 }
 a,
 button,

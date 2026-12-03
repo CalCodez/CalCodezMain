@@ -1,59 +1,29 @@
-@media (max-width: 673px) {
-	.coding-icons-container .fa-brands {
-		width: 20%;
-		height: 70px;
-		outline: var(--ol);
-	}
-}
-
-@media (max-width: 467px) {
-	.logo-nav-wrapper {
+@media (max-width: 680px) {
+	.nav-container,
+	.logo-text,
+	.tagline-container,
+	.coding-badge-container {
 		width: 100%;
 	}
 
 	.logo-text {
-		font-size: 4rem;
+		font-size: 5rem;
 	}
 
-	.logo-container > .logo-symbol-span {
-		font-size: 12rem;
-	}
-
-	.projects-modal.active-modal {
-		width: 100%;
+	.tagline-text {
+		word-spacing: 10px;
 	}
 }
 
-@media (max-width: 320px) {
-	.profile-img-slogan-wrapper,
-	.logo-nav-wrapper {
-		width: 100%;
+@media (max-width: 467px) {
+	.logo-text {
+		font-size: 4rem;
 	}
 
-	#logo-text {
-		font-size: 3rem;
-	}
+	.tagline-text {
+		text-align: center;
+		word-spacing: 50px;
 
-	.contact-cta-btn {
-		height: 35px;
-		width: 110px;
-		font-size: 1rem;
-	}
-
-	.contact-container {
-		width: 100%;
-	}
-
-	nav > a {
-		font-size: 1rem;
-	}
-
-	.coding-badge {
-		height: 65px;
-		width: 65px;
-	}
-
-	.coding-badge > .badge-label {
-		letter-spacing: 0.8px;
+		outline: var(--ol);
 	}
 }
