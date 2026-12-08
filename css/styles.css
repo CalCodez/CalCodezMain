@@ -82,6 +82,7 @@
 	z-index: 3;
 	margin-bottom: 40px;
 	text-shadow: 8px 8px 3px var(--black);
+	outline: var(--ol);
 }
 
 /* !!Tagline Container */
@@ -93,6 +94,7 @@
 	justify-content: space-around;
 	z-index: 3;
 	margin-bottom: 30px;
+	outline: var(--ol);
 }
 
 .tagline-text {
