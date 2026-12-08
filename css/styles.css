@@ -163,31 +163,38 @@
 /* !!Contact Modal Styles  */
 .contact-container {
 	height: auto;
-	width: 310px;
+	width: 110px;
 	flex-direction: column;
 	position: absolute;
 	text-align: center;
 	background: rgba(0, 0, 0, 0.7);
 	box-shadow: inset 2px 2px 8px 2px var(--accent);
-	border-radius: 8px;
-	top: 120px;
+	border-radius: 80px;
+	/* top: 120px; */
+	right: 0;
 	box-shadow: var(--default-contact-containerBS);
 	display: none;
 	z-index: 4;
+	padding: 30px 0;
 }
 
 .contact-label {
 	color: var(--accent);
 	margin: 15px 0;
-	padding: 10px 0;
+	padding: 5px 0;
+	font-size: 1rem;
+	width: 95%;
+	letter-spacing: 1.2px;
 }
 
 .contact-icons-container,
 .social-icons-container {
-	height: 60px;
-	width: 100%;
+	height: auto;
+	width: auto;
 	justify-content: space-evenly;
 	margin-bottom: 6px;
+	flex-direction: column;
+	row-gap: 20px;
 }
 
 .social-icons-container {

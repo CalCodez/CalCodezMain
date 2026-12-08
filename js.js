@@ -22,107 +22,98 @@ const logoSymbol = getById('logo-symbol-span');
 textContent(logoSymbol, `</>`);
 
 //Contact Function
-const directContactLabel = getById('direct-contact-label');
-const socialContactLabel = getById('social-contact-label');
+const contactLabel = getById('contact-label');
 const contactLinks = selectAll('.contact-link');
 
 const contactLinksObj = [
 	{
 		contactName: 'Gmail',
 		link: contactLinks[0],
-		contactLabel: directContactLabel,
 		color: 'var(--accent)',
 		effects: 'var(--googleBS)',
 	},
 	{
 		contactName: 'WhatsApp',
 		link: contactLinks[1],
-		contactLabel: directContactLabel,
 		color: 'var(--whatsapp)',
 		effects: 'var(--whatsappBS)',
 	},
 	{
 		contactName: 'Facebook',
 		link: contactLinks[2],
-		contactLabel: socialContactLabel,
 		color: 'var(--facebook)',
 		effects: 'var(--facebookBS)',
 	},
 	{
 		contactName: 'Instagram',
 		link: contactLinks[3],
-		contactLabel: socialContactLabel,
 		color: 'var(--instagram)',
 		effects: 'var(--instagramBS)',
 	},
 	{
 		contactName: 'Threads',
 		link: contactLinks[4],
-		contactLabel: socialContactLabel,
 		color: 'var(--threads)',
 		effects: 'var(--threadsBS)',
 	},
 ];
 
 //Contact Icon Hover func
-function contactHoverLabelUpdate(arr, parentContainer) {
+const contactHoverLabelUpdate = (arr, parentContainer) => {
 	arr.forEach((links) => {
 		links.link.addEventListener('mouseover', () => {
-			textContent(links.contactLabel, links.contactName);
-			links.contactLabel.style.color = links.color;
+			textContent(contactLabel, links.contactName);
+			contactLabel.style.color = links.color;
 			parentContainer.style.boxShadow = links.effects;
 		});
 
 		links.link.addEventListener('mouseleave', () => {
-			if (links.contactLabel === directContactLabel) {
-				textContent(directContactLabel, 'Contact Me');
-			}
-
-			if (links.contactLabel === socialContactLabel) {
-				textContent(socialContactLabel, 'Find Me On');
-				socialContactLabel.style.color = 'var(--accent)';
-			}
-
-			directContactLabel.style.color = 'var(--accent)';
-			parentContainer.style.border = 'none';
+			textContent(contactLabel, 'Contact');
+			contactLabel.style.color = 'var(--accent)';
 			parentContainer.style.boxShadow = 'var(--default-contact-containerBS)';
 		});
-	});
-}
-
-//Mouse Leave Close Contact Container Func
-const mouseLeaveCloseContactContainer = (leaveContainer, closeContainer = 'contact-container') => {
-	leaveContainer.addEventListener('mouseleave', () => {
-		if (closeContainer.classList.contains(flexActive)) {
-			toggleClass(closeContainer, flexActive);
-		}
 	});
 };
 
 const contactCtaBtn = getById('contact-cta-btn').addEventListener(click, () => {
-	//Toggle Open Contact Container
 	const contactContainer = getById('contact-container');
+	//Toggle Open Contact Container
 	if (!contactContainer.classList.contains(flexActive)) {
 		toggleClass(contactContainer, flexActive);
 	} else {
 		toggleClass(contactContainer, flexActive);
+		textContent(contactLabel, 'Contact');
 	}
 
 	//Contact Icon hover effects function
 	contactHoverLabelUpdate(contactLinksObj, contactContainer);
 
-	//Toggle Close Contact Container
+	// //Toggle Close Contact Container
 	contactContainer.addEventListener(click, () => {
 		if (contactContainer.classList.contains(flexActive)) {
 			toggleClass(contactContainer, flexActive);
+			textContent(contactLabel, 'Contact');
+			contactLabel.style.color = 'var(--accent)';
+			contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
 		}
 	});
 
-	mouseLeaveCloseContactContainer(contactContainer, contactContainer);
+	contactContainer.addEventListener('mouseleave', () => {
+		if (contactContainer.classList.contains(flexActive)) {
+			setTimeout(() => {
+				toggleClass(contactContainer, flexActive);
+				textContent(contactLabel, 'Contact');
+				contactLabel.style.color = 'var(--accent)';
+				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+			}, 2000);
+		}
+	});
 
 	window.addEventListener(keyup, (e) => {
-		if (e.key == 'Escape' && contactContainer.classList.contains(flexActive)) {
+		if (e.key === 'Escape' && contactContainer.classList.contains(flexActive)) {
 			toggleClass(contactContainer, flexActive);
+			textContent(contactLabel, 'Contact');
+			contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
 		}
 	});
 });
@@ -225,7 +216,6 @@ projects.forEach((card) => {
 	addClass(projectCard, 'container');
 	appendChild(projectCardContainer, projectCard);
 
-	console.log(projectCardContainer.children); //Generate Card Img Container
 	const imgContainer = createElement('div');
 	addClass(imgContainer, 'img-container');
 	addClass(imgContainer, 'container');
