@@ -1,5 +1,6 @@
 /* !!Contact Hover Transition */
-.contact-container a:hover {
+.contact-container a:hover,
+.mobile-nav a:hover {
 	transition: all ease-in 0.3s;
 	transform: scale(1.2);
 }

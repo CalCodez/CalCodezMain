@@ -173,7 +173,7 @@
 	box-shadow: inset 2px 2px 8px 2px var(--accent);
 	border-radius: 80px;
 	/* top: 120px; */
-	right: 0;
+	right: 8px;
 	box-shadow: var(--default-contact-containerBS);
 	display: none;
 	z-index: 4;
@@ -391,4 +391,34 @@
 .view-all-projects-container > a:hover {
 	transform: scale(1.08);
 	transition: all ease 0.8s;
+}
+
+.mobile-nav {
+	width: 300px;
+	height: 50px;
+	position: absolute;
+	z-index: 6;
+	bottom: 10px;
+	border-radius: 25px;
+	padding: 5px;
+	justify-content: space-around;
+	background: var(--project-black3);
+	display: none;
+}
+
+.mobile-nav > a {
+	height: 40px;
+	width: 40px;
+	text-align: center;
+	align-content: center;
+	color: var(--accent);
+	font-size: 1.5rem;
+	text-shadow: 2px 2px 5px var(--black);
+}
+
+.mobile-nav > a:has(.fa-user) {
+	background: var(--accent);
+	border-radius: 50%;
+	color: var(--black);
+	text-shadow: none;
 }

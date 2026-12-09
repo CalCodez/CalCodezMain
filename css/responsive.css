@@ -1,5 +1,17 @@
 @media (max-width: 680px) {
-	.nav-container,
+	.nav-container {
+		display: none;
+	}
+
+	.mobile-nav {
+		display: flex;
+	}
+
+	.hero-section {
+		height: 100vh;
+		/* justify-content: center; */
+	}
+
 	.logo-text,
 	.tagline-container,
 	.coding-badge-container {
@@ -8,6 +20,7 @@
 
 	.logo-text {
 		font-size: 5rem;
+		height: fit-content;
 	}
 
 	.tagline-text {

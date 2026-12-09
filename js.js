@@ -75,48 +75,57 @@ const contactHoverLabelUpdate = (arr, parentContainer) => {
 	});
 };
 
-const contactCtaBtn = getById('contact-cta-btn').addEventListener(click, () => {
-	const contactContainer = getById('contact-container');
-	//Toggle Open Contact Container
-	if (!contactContainer.classList.contains(flexActive)) {
-		toggleClass(contactContainer, flexActive);
-	} else {
-		toggleClass(contactContainer, flexActive);
-		textContent(contactLabel, 'Contact');
-	}
-
-	//Contact Icon hover effects function
-	contactHoverLabelUpdate(contactLinksObj, contactContainer);
-
-	// //Toggle Close Contact Container
-	contactContainer.addEventListener(click, () => {
-		if (contactContainer.classList.contains(flexActive)) {
+const toggleContactContainer = (toggle) => {
+	toggle.addEventListener(click, () => {
+		const contactContainer = getById('contact-container');
+		//Toggle Open Contact Container
+		if (!contactContainer.classList.contains(flexActive)) {
+			toggleClass(contactContainer, flexActive);
+		} else {
 			toggleClass(contactContainer, flexActive);
 			textContent(contactLabel, 'Contact');
-			contactLabel.style.color = 'var(--accent)';
-			contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
 		}
-	});
 
-	contactContainer.addEventListener('mouseleave', () => {
-		if (contactContainer.classList.contains(flexActive)) {
-			setTimeout(() => {
+		//Contact Icon hover effects function
+		contactHoverLabelUpdate(contactLinksObj, contactContainer);
+
+		// //Toggle Close Contact Container
+		contactContainer.addEventListener(click, () => {
+			if (contactContainer.classList.contains(flexActive)) {
 				toggleClass(contactContainer, flexActive);
 				textContent(contactLabel, 'Contact');
 				contactLabel.style.color = 'var(--accent)';
 				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
-			}, 2000);
-		}
-	});
+			}
+		});
 
-	window.addEventListener(keyup, (e) => {
-		if (e.key === 'Escape' && contactContainer.classList.contains(flexActive)) {
-			toggleClass(contactContainer, flexActive);
-			textContent(contactLabel, 'Contact');
-			contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
-		}
+		contactContainer.addEventListener('mouseleave', () => {
+			if (contactContainer.classList.contains(flexActive)) {
+				setTimeout(() => {
+					toggleClass(contactContainer, flexActive);
+					textContent(contactLabel, 'Contact');
+					contactLabel.style.color = 'var(--accent)';
+					contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+				}, 300);
+			}
+		});
+
+		window.addEventListener(keyup, (e) => {
+			if (e.key === 'Escape' && contactContainer.classList.contains(flexActive)) {
+				toggleClass(contactContainer, flexActive);
+				textContent(contactLabel, 'Contact');
+				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+			}
+		});
 	});
-});
+};
+
+//Contact Container Toggles
+const contactCtaBtn = getById('contact-cta-btn');
+const mobileCtaBtn = getById('mobile-contact-cta-btn');
+
+toggleContactContainer(contactCtaBtn);
+toggleContactContainer(mobileCtaBtn);
 
 // Generate Coding Badge
 const codingBadge = [
@@ -208,6 +217,7 @@ const viewAllProjectsContainer = getById('view-all-projects-container');
 const activeModal = 'active-modal';
 const exitProjectModal = getById('exit-project-modal');
 const projectsToggleBtn = getById('projects-toggle-btn');
+const mobileProjectsToggleBtn = getById('mobile-projects-toggle-btn');
 
 projects.forEach((card) => {
 	//Generate Card
@@ -241,55 +251,60 @@ projects.forEach((card) => {
 	appendChild(projectCardContainer, projectCard);
 });
 
-projectsToggleBtn.addEventListener(click, () => {
-	if (!projectsModal.classList.contains(activeModal)) {
-		toggleClass(projectsModal, activeModal);
-
-		setTimeout(() => {
-			exitProjectModal.style.display = 'block';
-			toggleClass(projectsHeader, flexActive);
-			toggleClass(projectCardContainer, flexActive);
-			toggleClass(viewAllProjectsContainer, flexActive);
-		}, 150);
-	}
-
-	exitProjectModal.addEventListener(click, () => {
-		if (projectsModal.classList.contains(activeModal)) {
-			exitProjectModal.style.display = 'none';
+const toggleProjectsContainer = (toggle) => {
+	toggle.addEventListener(click, () => {
+		if (!projectsModal.classList.contains(activeModal)) {
 			toggleClass(projectsModal, activeModal);
-			toggleClass(projectsHeader, flexActive);
-			toggleClass(projectCardContainer, flexActive);
-			toggleClass(viewAllProjectsContainer, flexActive);
-		}
-	});
 
-	projectsModal.addEventListener(click, () => {
-		if (projectsModal.classList.contains(activeModal)) {
-			exitProjectModal.style.display = 'none';
-			toggleClass(projectsModal, activeModal);
-			toggleClass(projectsHeader, flexActive);
-			toggleClass(projectCardContainer, flexActive);
-			toggleClass(viewAllProjectsContainer, flexActive);
+			setTimeout(() => {
+				exitProjectModal.style.display = 'block';
+				toggleClass(projectsHeader, flexActive);
+				toggleClass(projectCardContainer, flexActive);
+				toggleClass(viewAllProjectsContainer, flexActive);
+			}, 150);
 		}
-	});
 
-	projectsModal.addEventListener('mouseleave', () => {
-		if (projectsModal.classList.contains(activeModal)) {
-			exitProjectModal.style.display = 'none';
-			toggleClass(projectsModal, activeModal);
-			toggleClass(projectsHeader, flexActive);
-			toggleClass(projectCardContainer, flexActive);
-			toggleClass(viewAllProjectsContainer, flexActive);
-		}
-	});
+		exitProjectModal.addEventListener(click, () => {
+			if (projectsModal.classList.contains(activeModal)) {
+				exitProjectModal.style.display = 'none';
+				toggleClass(projectsModal, activeModal);
+				toggleClass(projectsHeader, flexActive);
+				toggleClass(projectCardContainer, flexActive);
+				toggleClass(viewAllProjectsContainer, flexActive);
+			}
+		});
 
-	window.addEventListener(keyup, () => {
-		if (projectsModal.classList.contains(activeModal)) {
-			exitProjectModal.style.display = 'none';
-			toggleClass(projectsModal, activeModal);
-			toggleClass(projectsHeader, flexActive);
-			toggleClass(projectCardContainer, flexActive);
-			toggleClass(viewAllProjectsContainer, flexActive);
-		}
+		projectsModal.addEventListener(click, () => {
+			if (projectsModal.classList.contains(activeModal)) {
+				exitProjectModal.style.display = 'none';
+				toggleClass(projectsModal, activeModal);
+				toggleClass(projectsHeader, flexActive);
+				toggleClass(projectCardContainer, flexActive);
+				toggleClass(viewAllProjectsContainer, flexActive);
+			}
+		});
+
+		projectsModal.addEventListener('mouseleave', () => {
+			if (projectsModal.classList.contains(activeModal)) {
+				exitProjectModal.style.display = 'none';
+				toggleClass(projectsModal, activeModal);
+				toggleClass(projectsHeader, flexActive);
+				toggleClass(projectCardContainer, flexActive);
+				toggleClass(viewAllProjectsContainer, flexActive);
+			}
+		});
+
+		window.addEventListener(keyup, () => {
+			if (projectsModal.classList.contains(activeModal)) {
+				exitProjectModal.style.display = 'none';
+				toggleClass(projectsModal, activeModal);
+				toggleClass(projectsHeader, flexActive);
+				toggleClass(projectCardContainer, flexActive);
+				toggleClass(viewAllProjectsContainer, flexActive);
+			}
+		});
 	});
-});
+};
+
+toggleProjectsContainer(projectsToggleBtn);
+toggleProjectsContainer(mobileProjectsToggleBtn);
