@@ -106,7 +106,13 @@
 	/* Logo Font */
 	--header-font: 'Marhey', sans-serif;
 	--pairing-font: 'Poppins', sans-serif;
+
+	/* Old Project Coding Glows (to be removed) */
+	--html-glow: #ff7817;
+	--css-glow: #1d75b8;
+	--js-glow: #ffc108;
 }
+
 * {
 	box-sizing: border-box;
 	padding: 0;
@@ -127,6 +133,7 @@ body {
 	min-width: 320px;
 	padding: 8px;
 	height: auto;
+	box-shadow: -1px 2px 8px 2px var(--accent);
 
 	background:
 		radial-gradient(circle at 50% 50%, transparent 15%, #161616 35%, transparent 55%),

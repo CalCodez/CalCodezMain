@@ -8,14 +8,23 @@
 	}
 
 	.hero-section {
-		height: 100vh;
-		/* justify-content: center; */
+		height: auto;
+		justify-content: space-evenly;
 	}
 
 	.logo-text,
 	.tagline-container,
 	.coding-badge-container {
 		width: 100%;
+	}
+
+	.coding-badge {
+		height: 60px;
+		width: 60px;
+	}
+
+	.coding-badge > .badge-label {
+		display: none;
 	}
 
 	.logo-text {
@@ -29,14 +38,29 @@
 }
 
 @media (max-width: 467px) {
-	.logo-text {
+	.logo-tagline-container .logo-text {
 		font-size: 4rem;
+	}
+
+	.logo-tagline-container > .logo-symbol-span {
+		font-size: 10rem;
+	}
+
+	.coding-badge-container {
+		padding: 10px 0;
 	}
 
 	.tagline-text {
 		text-align: center;
-		word-spacing: 50px;
+	}
+}
 
-		outline: var(--ol);
+@media (max-width: 320px) {
+	.coding-badge {
+		height: 50px;
+		width: 50px;
+	}
+	.coding-badge > .icon-container > .fa-brands {
+		font-size: 1.5rem;
 	}
 }
